@@ -43,6 +43,7 @@ struct wlr_xwm_selection {
 	xcb_window_t window;
 	xcb_window_t owner;
 	xcb_timestamp_t timestamp;
+	bool pending_owner_sync;
 
 	struct wl_list incoming;
 	struct wl_list outgoing;
@@ -91,5 +92,6 @@ void xwm_seat_handle_start_drag(struct wlr_xwm *xwm, struct wlr_drag *drag);
 void xwm_selection_init(struct wlr_xwm_selection *selection,
 	struct wlr_xwm *xwm, xcb_atom_t atom);
 void xwm_selection_finish(struct wlr_xwm_selection *selection);
+void xwm_selection_update_focus(struct wlr_xwm *xwm);
 
 #endif

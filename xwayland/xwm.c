@@ -552,6 +552,9 @@ static void xwm_set_focused_window(struct wlr_xwm *xwm,
 	if (xsurface) {
 		xsurface_set_net_wm_state(xsurface);
 		xwm_set_net_active_window(xwm, xsurface->window_id);
+		if (unfocus_surface == NULL) {
+			xwm_selection_update_focus(xwm);
+		}
 	} else {
 		xwm_set_net_active_window(xwm, xwm->no_focus_window);
 	}
